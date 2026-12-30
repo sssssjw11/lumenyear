@@ -1,0 +1,37 @@
+{
+  "name": "lumenyear",
+  "private": true,
+  "version": "0.1.0",
+  "description": "LumenYear（光年纪）— 本地优先、跨端的开源相册年终总结工具",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @lumenyear/web dev",
+    "dev:desktop": "pnpm --filter @lumenyear/desktop dev",
+    "build:core": "pnpm --filter @lumenyear/core build",
+    "build:templates": "pnpm --filter @lumenyear/templates build",
+    "build:cli": "pnpm --filter @lumenyear/cli build",
+    "build:web": "pnpm --filter @lumenyear/web build",
+    "build:desktop": "pnpm --filter @lumenyear/desktop build",
+    "build": "pnpm build:core && pnpm build:templates && pnpm build:cli && pnpm build:web && pnpm build:desktop",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @lumenyear/core test",
+    "pack:win": "pnpm --filter @lumenyear/desktop pack:win",
+    "sync:mobile": "pnpm --filter @lumenyear/mobile sync"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  }
+}

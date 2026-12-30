@@ -1,0 +1,26 @@
+{
+  "name": "@lumenyear/cli",
+  "version": "0.1.0",
+  "description": "LumenYear 命令行扫描与报告生成工具（支持 Agent Skill 调用）",
+  "type": "module",
+  "bin": {
+    "lumenyear": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@lumenyear/core": "workspace:*",
+    "@lumenyear/templates": "workspace:*",
+    "exifr": "^7.1.3",
+    "jimp": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

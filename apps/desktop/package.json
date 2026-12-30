@@ -1,0 +1,51 @@
+{
+  "name": "@lumenyear/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LumenYear Windows 桌面版（Electron + 局域网扫码直连手机相册）",
+  "main": "./dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "pnpm build && electron .",
+    "smoke": "electron . --smoke-test",
+    "pack:win": "electron-builder --win --dir"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/qrcode": "^1.5.5",
+    "electron": "34.0.1",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2"
+  },
+  "build": {
+    "appId": "io.github.lumenyear.desktop",
+    "productName": "LumenYear",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      },
+      {
+        "from": "../../tools/win-mtp/dist",
+        "to": "mtp"
+      }
+    ],
+    "win": {
+      "target": ["dir", "portable"],
+      "signAndEditExecutable": false
+    }
+  }
+}

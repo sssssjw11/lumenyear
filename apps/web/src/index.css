@@ -1,0 +1,771 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f5f2eb;
+  --elevated: #fcfbf7;
+  --surface: #faf7f1;
+  --ink: #161519;
+  --muted: #5f5950;
+  --line: rgba(22, 21, 25, 0.11);
+  --accent: #a1643a;
+  --accent-fg: #a1643a;
+  --accent-alt: #3c556e;
+  --radius: 8px;
+  --font-display: 'Cormorant Garamond', 'Noto Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', ui-monospace, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 无障碍键盘焦点环（WCAG 2.1 高对比度焦点可见） */
+:focus-visible {
+  outline: 2px solid var(--accent-fg);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1;
+}
+
+/* 博物馆特种纸与胶片极细银盐肌理（轻量静态合成层，低重绘开销） */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  contain: strict;
+  will-change: auto;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 莫奈级极克制空气晕光层（随章节主色缓慢呼吸） */
+.reactive-aura {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: background 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  background:
+    radial-gradient(54% 46% at 14% 18%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 74%),
+    radial-gradient(52% 48% at 86% 82%, color-mix(in srgb, var(--accent-alt) 8%, transparent), transparent 76%);
+}
+
+[data-template='cinema'] .reactive-aura,
+[data-template='wrapped'] .reactive-aura,
+[data-template='exiflab'] .reactive-aura {
+  background:
+    radial-gradient(56% 48% at 16% 20%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 74%),
+    radial-gradient(52% 52% at 84% 80%, color-mix(in srgb, var(--accent-alt) 13%, transparent), transparent 76%);
+}
+
+/* 模板专属环境肌理层：电影暗房暗角 / 纸本棉纸微纹 / 德系光学标尺网格 */
+[data-template='cinema']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, transparent 56%, rgba(6, 5, 4, 0.42) 100%);
+}
+
+[data-template='polaroid']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(64, 52, 38, 0.018) 0px,
+      rgba(64, 52, 38, 0.018) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(64, 52, 38, 0.014) 0px,
+      rgba(64, 52, 38, 0.014) 1px,
+      transparent 1px,
+      transparent 7px
+    );
+}
+
+[data-template='exiflab']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(234, 240, 244, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 240, 244, 0.036) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* 35mm 胶片齿孔（cinema 模板专属细节） */
+.sprocket-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+}
+
+.sprocket-hole {
+  width: 8px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+}
+
+/* 博物馆无酸棉纸宽边装裱框（Passe-partout Matting） */
+.polaroid-frame {
+  background: #fbf8f1;
+  color: #1f1b17;
+  padding: 16px 16px 32px 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(31, 27, 23, 0.14);
+  box-shadow:
+    inset 0 0 0 4px rgba(242, 236, 224, 0.72),
+    0 24px 58px rgba(22, 20, 17, 0.13),
+    0 1px 4px rgba(22, 20, 17, 0.06);
+}
+
+.cotton-mat-frame {
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 253, 248, 0.65),
+    0 16px 40px rgba(22, 20, 17, 0.07);
+}
+
+.mat-bevel {
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  background: color-mix(in srgb, var(--bg) 45%, var(--elevated));
+}
+
+/* 底层内容面：实底清晰材质（严格遵守 Liquid Glass 双层分离，杜绝玻璃叠玻璃） */
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgba(17, 17, 17, 0.03),
+    0 12px 32px rgba(17, 17, 17, 0.05);
+}
+
+/* 顶层控制层专属：Apple Liquid Glass 光学超材料底盘（置入 @layer components 绝不覆盖 Tailwind absolute/fixed） */
+@layer components {
+.liquid-glass,
+.liquid-glass-clear,
+.liquid-control {
+  --lg-x: 24%;
+  --lg-y: 14%;
+  position: relative;
+  isolation: isolate;
+  backdrop-filter: blur(22px) saturate(185%) contrast(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) contrast(1.04);
+}
+}
+
+.liquid-glass,
+.liquid-control {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 253, 249, 0.74) 0%,
+    rgba(248, 244, 236, 0.48) 52%,
+    rgba(255, 252, 246, 0.64) 100%
+  );
+  border: 1px solid rgba(255, 253, 248, 0.62);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 254, 250, 0.92),
+    inset 1px 0 0.5px rgba(255, 254, 250, 0.48),
+    inset 0 -1px 1px rgba(176, 158, 132, 0.18),
+    0 10px 30px rgba(18, 16, 20, 0.08),
+    0 1px 3px rgba(18, 16, 20, 0.05);
+}
+
+.liquid-glass-clear {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 253, 248, 0.42) 0%,
+    rgba(246, 241, 232, 0.24) 55%,
+    rgba(255, 252, 246, 0.34) 100%
+  );
+  border: 1px solid rgba(255, 253, 248, 0.5);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 254, 250, 0.8),
+    inset 1px 0 0.5px rgba(255, 254, 250, 0.36),
+    0 12px 32px rgba(14, 12, 16, 0.16);
+}
+
+/* 动态指针追踪单光源水银镜面流光（默认静谧，悬停柔和泛起） */
+.liquid-glass::before,
+.liquid-glass-clear::before,
+.liquid-control::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    140px circle at var(--lg-x) var(--lg-y),
+    rgba(255, 254, 248, 0.42) 0%,
+    rgba(255, 254, 248, 0.12) 42%,
+    transparent 74%
+  );
+}
+
+.liquid-glass:hover::before,
+.liquid-glass-clear:hover::before,
+.liquid-control:hover::before {
+  opacity: 1;
+}
+
+/* 35° 单光源棱镜折射内描边 */
+.liquid-glass::after,
+.liquid-glass-clear::after,
+.liquid-control::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 0.5px rgba(22, 20, 18, 0.08);
+}
+
+@layer components {
+.liquid-glass > *,
+.liquid-glass-clear > *,
+.liquid-control > * {
+  position: relative;
+  z-index: 1;
+}
+}
+
+/* 晶莹水滴穹顶滑行透镜片 */
+.liquid-control-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 254, 251, 0.96) 0%,
+    rgba(250, 246, 239, 0.88) 100%
+  );
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 252, 0.98),
+    inset 0 -1px 0.5px rgba(176, 158, 132, 0.16),
+    0 2px 10px rgba(16, 15, 20, 0.11),
+    0 0 0 0.5px rgba(22, 20, 18, 0.07);
+}
+
+.liquid-control-active-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(250, 246, 238, 0.28) 0%,
+    rgba(232, 224, 210, 0.16) 100%
+  );
+  color: #faf6ee;
+  border: 0.5px solid rgba(255, 250, 242, 0.26);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 252, 246, 0.48),
+    inset 0 -1px 0.5px rgba(230, 210, 178, 0.16),
+    0 2px 12px rgba(4, 6, 12, 0.42);
+}
+
+/* 暗色 / 全屏摄影与 3D 幕专属深邃曜石水晶玻璃 */
+.liquid-glass-dark,
+[data-mood='noir'] .liquid-glass,
+[data-mood='midnight'] .liquid-glass,
+[data-mood='cosmos'] .liquid-glass,
+[data-mood='noir'] .liquid-control,
+[data-mood='midnight'] .liquid-control,
+[data-mood='cosmos'] .liquid-control,
+[data-template='cinema'] .liquid-glass,
+[data-template='wrapped'] .liquid-glass,
+[data-template='exiflab'] .liquid-glass,
+[data-template='cinema'] .liquid-control,
+[data-template='wrapped'] .liquid-control,
+[data-template='exiflab'] .liquid-control {
+  background: linear-gradient(
+    155deg,
+    rgba(28, 32, 42, 0.58) 0%,
+    rgba(16, 19, 27, 0.4) 54%,
+    rgba(34, 38, 50, 0.5) 100%
+  );
+  border: 1px solid rgba(250, 246, 238, 0.16);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 250, 242, 0.34),
+    inset 1px 0 0.5px rgba(255, 250, 242, 0.14),
+    inset 0 -1px 0.5px rgba(230, 210, 178, 0.14),
+    0 12px 34px rgba(4, 6, 12, 0.42);
+}
+
+.liquid-glass-dark::before,
+[data-mood='noir'] .liquid-glass::before,
+[data-mood='midnight'] .liquid-glass::before,
+[data-mood='cosmos'] .liquid-glass::before,
+[data-mood='noir'] .liquid-control::before,
+[data-mood='midnight'] .liquid-control::before,
+[data-mood='cosmos'] .liquid-control::before,
+[data-template='cinema'] .liquid-glass::before,
+[data-template='wrapped'] .liquid-glass::before,
+[data-template='exiflab'] .liquid-glass::before,
+[data-template='cinema'] .liquid-control::before,
+[data-template='wrapped'] .liquid-control::before,
+[data-template='exiflab'] .liquid-control::before {
+  background: radial-gradient(
+    140px circle at var(--lg-x) var(--lg-y),
+    rgba(255, 248, 236, 0.22) 0%,
+    rgba(230, 210, 178, 0.08) 45%,
+    transparent 74%
+  );
+}
+
+.liquid-glass-dark::after,
+[data-mood='noir'] .liquid-glass::after,
+[data-mood='midnight'] .liquid-glass::after,
+[data-mood='cosmos'] .liquid-glass::after,
+[data-mood='noir'] .liquid-control::after,
+[data-mood='midnight'] .liquid-control::after,
+[data-mood='cosmos'] .liquid-control::after,
+[data-template='cinema'] .liquid-glass::after,
+[data-template='wrapped'] .liquid-glass::after,
+[data-template='exiflab'] .liquid-glass::after,
+[data-template='cinema'] .liquid-control::after,
+[data-template='wrapped'] .liquid-control::after,
+[data-template='exiflab'] .liquid-control::after {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 250, 242, 0.08);
+}
+
+[data-mood='noir'] .liquid-control-active,
+[data-mood='midnight'] .liquid-control-active,
+[data-mood='cosmos'] .liquid-control-active,
+[data-template='cinema'] .liquid-control-active,
+[data-template='wrapped'] .liquid-control-active,
+[data-template='exiflab'] .liquid-control-active {
+  background: linear-gradient(
+    180deg,
+    rgba(248, 244, 236, 0.22) 0%,
+    rgba(232, 224, 210, 0.12) 100%
+  );
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 252, 246, 0.36),
+    inset 0 -1px 0.5px rgba(230, 210, 178, 0.14),
+    0 2px 12px rgba(4, 6, 12, 0.36);
+}
+
+/* 滚动条美学隐藏 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes lumenRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 签名级「光圈显影」转场（clip-path 圆角光圈展开 + 微缩放推拉，零 filter: blur） */
+@keyframes actEnterForward {
+  0% {
+    opacity: 0;
+    clip-path: inset(6% 6% 6% 6% round 28px);
+    transform: translate3d(0, 26px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes actEnterBackward {
+  0% {
+    opacity: 0;
+    clip-path: inset(6% 6% 6% 6% round 28px);
+    transform: translate3d(0, -26px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes actExitForward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -30px, 0) scale(0.968);
+  }
+}
+
+@keyframes actExitBackward {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0) scale(0.968);
+  }
+}
+
+/* 暗房影像一次显影质感（仅作用于 img，canvas 不受影响） */
+@keyframes photoDevelop {
+  0% {
+    filter: saturate(0.2) brightness(1.12);
+  }
+  100% {
+    filter: saturate(1) brightness(1);
+  }
+}
+
+/* 乐章幕间卡极简浮现（1150ms 一次） */
+@keyframes chapterCard {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes shutterHorizonSweep {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  38% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes stampImpact {
+  0% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+  58% {
+    opacity: 0.96;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0.88;
+    transform: scale(1);
+  }
+}
+
+/* 全站仅保留 2 处无限循环动画（严格满足动效预算 <= 2） */
+@keyframes waterfallUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes waterfallDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.anim-rise {
+  animation: lumenRise 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-rise-delay-1 {
+  animation: lumenRise 520ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+}
+
+.anim-rise-delay-2 {
+  animation: lumenRise 560ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
+}
+
+.act-enter-forward {
+  will-change: transform, opacity, clip-path;
+  animation: actEnterForward 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.act-enter-backward {
+  will-change: transform, opacity, clip-path;
+  animation: actEnterBackward 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.act-enter-forward img,
+.act-enter-backward img {
+  animation: photoDevelop 900ms ease-out both;
+}
+
+.chapter-card {
+  will-change: transform, opacity;
+  animation: chapterCard 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.act-exit-forward {
+  will-change: transform, opacity;
+  animation: actExitForward 380ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.act-exit-backward {
+  will-change: transform, opacity;
+  animation: actExitBackward 380ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.shutter-sweep {
+  animation: shutterHorizonSweep 580ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stamp-impact {
+  animation: stampImpact 420ms cubic-bezier(0.18, 0.92, 0.28, 1.15) both;
+}
+
+.anim-waterfall-up {
+  animation: waterfallUp 48s linear infinite;
+}
+
+.anim-waterfall-down {
+  animation: waterfallDown 54s linear infinite;
+}
+
+/* 原生 dialog 弹窗规范（焦点锁定、Esc 退出、背景惰性） */
+dialog.lumen-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--elevated);
+  color: var(--ink);
+  max-width: min(1020px, 94vw);
+  max-height: 92vh;
+  overflow: auto;
+  box-shadow: 0 36px 100px rgba(8, 8, 12, 0.56);
+}
+
+dialog.lumen-dialog::backdrop {
+  background: rgba(8, 9, 13, 0.78);
+  backdrop-filter: blur(12px);
+}
+
+/* Electron 无边框顶部拖拽区域 */
+.electron-drag {
+  -webkit-app-region: drag;
+}
+.electron-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* 五套典藏卡物理材质体系（随模板真实变换物理质感） */
+.keepsake-obsidian {
+  background:
+    radial-gradient(85% 75% at 12% 8%, rgba(214, 188, 146, 0.18), transparent 62%),
+    radial-gradient(75% 75% at 92% 94%, rgba(130, 166, 204, 0.16), transparent 64%),
+    linear-gradient(155deg, #111218 0%, #171923 48%, #0e1016 100%);
+  border: 1px solid rgba(214, 188, 146, 0.34);
+  color: #f4f0e8;
+}
+
+.keepsake-silver-gelatin {
+  background:
+    radial-gradient(80% 70% at 14% 10%, rgba(207, 169, 112, 0.16), transparent 60%),
+    linear-gradient(160deg, #12100e 0%, #1a1714 52%, #0e0c0b 100%);
+  border: 1px solid rgba(207, 169, 112, 0.34);
+  color: #f3ede2;
+}
+
+.keepsake-aurora-glass {
+  background:
+    radial-gradient(85% 75% at 15% 10%, rgba(102, 199, 180, 0.2), transparent 62%),
+    radial-gradient(80% 75% at 88% 92%, rgba(122, 174, 224, 0.18), transparent 64%),
+    linear-gradient(155deg, #091321 0%, #102036 52%, #08101c 100%);
+  border: 1px solid rgba(102, 199, 180, 0.34);
+  color: #eef4fa;
+}
+
+.keepsake-cotton-letterpress {
+  background:
+    radial-gradient(80% 70% at 12% 8%, rgba(163, 71, 58, 0.06), transparent 60%),
+    linear-gradient(160deg, #fcf9f2 0%, #f5efe3 58%, #efe7d9 100%);
+  border: 1px solid rgba(31, 27, 23, 0.18);
+  color: #1f1b17;
+  box-shadow:
+    inset 0 0 0 5px rgba(250, 246, 238, 0.85),
+    0 28px 72px rgba(26, 22, 18, 0.16);
+}
+
+.keepsake-leica-plate {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(234, 240, 244, 0.022) 0px,
+      rgba(234, 240, 244, 0.022) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    linear-gradient(155deg, #10141a 0%, #181f28 50%, #0d1116 100%);
+  border: 1px solid rgba(216, 162, 82, 0.36);
+  color: #eaf0f4;
+}
+
+.pearl-iridescence {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.2;
+  background: linear-gradient(
+    118deg,
+    transparent 14%,
+    rgba(232, 212, 178, 0.42) 34%,
+    rgba(176, 212, 238, 0.34) 52%,
+    rgba(218, 188, 224, 0.22) 70%,
+    transparent 88%
+  );
+  mix-blend-mode: screen;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 章节情绪暗幕切换（仅在典藏昼夜协奏下激活，保障深底中文 WCAG AA 可读性） */
+[data-mood='noir'] {
+  --bg: #0b0b0e !important;
+  --elevated: #141419 !important;
+  --surface: #14141b !important;
+  --ink: #f4efe6 !important;
+  --muted: #b3aba0 !important;
+  --line: rgba(244, 239, 230, 0.14) !important;
+  --accent-fg: #d6bc92 !important;
+}
+
+[data-mood='midnight'] {
+  --bg: #091022 !important;
+  --elevated: #101b36 !important;
+  --surface: #101b36 !important;
+  --ink: #f2f4fa !important;
+  --muted: #a7b8db !important;
+  --line: rgba(242, 244, 250, 0.15) !important;
+  --accent-fg: #ebd096 !important;
+}
+
+[data-mood='cosmos'] {
+  --bg: #070d1f !important;
+  --elevated: #0e1a3a !important;
+  --surface: #0e1a3a !important;
+  --ink: #f2f6fc !important;
+  --muted: #a3b9e2 !important;
+  --line: rgba(242, 246, 252, 0.15) !important;
+  --accent-fg: #b8d8f8 !important;
+}
+
+/* 减少透明度无障碍降级（切换为高对比实底表面） */
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass-clear,
+  .liquid-glass-dark,
+  .liquid-control,
+  .liquid-control-active,
+  .liquid-control-active-dark,
+  .glass-panel {
+    background: var(--elevated) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--line) !important;
+  }
+  .liquid-glass::before,
+  .liquid-glass-clear::before,
+  .liquid-control::before {
+    display: none !important;
+  }
+}
+
+/* 减少动态效果无障碍降级 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise,
+  .anim-rise-delay-1,
+  .anim-rise-delay-2,
+  .act-enter-forward,
+  .act-enter-backward,
+  .act-enter-forward img,
+  .act-enter-backward img,
+  .act-exit-forward,
+  .act-exit-backward,
+  .chapter-card,
+  .shutter-sweep,
+  .stamp-impact,
+  .anim-waterfall-up,
+  .anim-waterfall-down {
+    animation: none !important;
+  }
+  .reactive-aura {
+    transition: none !important;
+  }
+}
